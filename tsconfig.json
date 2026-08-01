@@ -1,0 +1,15 @@
+{
+  "extends": "./packages/config/tsconfig/base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@personaos/ai": ["packages/ai/src"],
+      "@personaos/agents": ["packages/agents/src"],
+      "@personaos/database": ["packages/database/src"],
+      "@personaos/prompts": ["packages/prompts"],
+      "@personaos/shared": ["packages/shared/src"],
+      "@personaos/types": ["packages/types/src"],
+      "@personaos/ui": ["packages/ui/src"]
+    }
+  }
+}

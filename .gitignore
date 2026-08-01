@@ -1,0 +1,12 @@
+node_modules
+.pnpm-store
+.turbo
+.next
+dist
+coverage
+.env
+.env.*
+!.env.example
+*.log
+pnpm-lock.yaml
+packages/database/prisma/migrations/*/migration.sql

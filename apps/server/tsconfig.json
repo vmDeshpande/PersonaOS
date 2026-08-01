@@ -1,0 +1,19 @@
+{
+  "extends": "../../packages/config/tsconfig/node.json",
+  "compilerOptions": {
+    "ignoreDeprecations": "6.0",
+    "baseUrl": ".",
+    "declaration": false,
+    "declarationMap": false,
+    "rootDir": "src",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@personaos/agents": ["../../packages/agents/src"],
+      "@personaos/ai": ["../../packages/ai/src"],
+      "@personaos/database": ["../../packages/database/src"],
+      "@personaos/shared": ["../../packages/shared/src"],
+      "@personaos/types": ["../../packages/types/src"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}

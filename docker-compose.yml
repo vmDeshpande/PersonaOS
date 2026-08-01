@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: personaos-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: personaos
+      POSTGRES_PASSWORD: personaos
+      POSTGRES_DB: personaos
+    ports:
+      - "5432:5432"
+    volumes:
+      - personaos-postgres:/var/lib/postgresql/data
+
+volumes:
+  personaos-postgres:
