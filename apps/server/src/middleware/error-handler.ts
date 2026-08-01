@@ -1,8 +1,15 @@
-import type { ErrorRequestHandler } from "express";
+import { Request, Response, NextFunction } from "express";
 
-export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
-  res.status(500).json({
+export function errorHandler(
+  err: any,
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  console.error(err);
+
+  res.status(err.status ?? 500).json({
     success: false,
-    message: error instanceof Error ? error.message : "Internal server error"
+    message: err.message ?? "Internal Server Error",
   });
-};
+}

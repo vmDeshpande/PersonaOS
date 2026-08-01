@@ -8,6 +8,7 @@ export const serverEnvSchema = z.object({
   API_URL: z.string().url(),
   BETTER_AUTH_SECRET: z.string().min(1),
   OPENAI_API_KEY: z.string().optional(),
+  GROQ_API_KEY: z.string().optional(),
   PINECONE_API_KEY: z.string().optional(),
   PINECONE_INDEX: z.string().optional()
 });

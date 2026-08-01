@@ -1,8 +1,17 @@
 {
   "extends": "../config/tsconfig/node.json",
+
   "compilerOptions": {
     "rootDir": "src",
-    "outDir": "dist"
+    "outDir": "dist",
+
+    "declaration": true,
+    "declarationMap": true,
+
+    "composite": true
   },
-  "include": ["src/**/*.ts"]
+
+  "include": [
+    "src/**/*.ts"
+  ]
 }

@@ -1,11 +1,9 @@
 {
   "extends": "../../packages/config/tsconfig/node.json",
   "compilerOptions": {
-    "ignoreDeprecations": "6.0",
     "baseUrl": ".",
     "declaration": false,
     "declarationMap": false,
-    "rootDir": "src",
     "paths": {
       "@/*": ["./src/*"],
       "@personaos/agents": ["../../packages/agents/src"],

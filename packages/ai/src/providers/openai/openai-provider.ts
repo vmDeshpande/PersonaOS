@@ -1,15 +1,21 @@
 import OpenAI from "openai";
 
-export class OpenAIProvider {
-  private client: OpenAI;
+let client: OpenAI | null = null;
 
-  constructor() {
-    this.client = new OpenAI({
-      apiKey: process.env.OPENAI_API_KEY,
-    });
+export function getOpenAIClient() {
+  if (client) return client;
+
+  const apiKey = process.env.GROQ_API_KEY;
+
+  if (!apiKey) {
+    throw new Error(
+      "OPENAI_API_KEY environment variable is missing."
+    );
   }
 
-  getClient() {
-    return this.client;
-  }
+  client = new OpenAI({
+    apiKey,
+  });
+
+  return client;
 }

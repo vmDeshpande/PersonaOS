@@ -1,63 +1,115 @@
-// @ts-ignore: Local workspace module source is outside tsconfig rootDir
-import { OpenAIProvider } from "@personaos/ai";
-import { IdentitySchema } from "../types/identity-schema";
+import {
+  IdentityAgentService,
+  QuestionPlannerService,
+  RoadmapAgentService,
+  CuratorAgentService,
+  identityAgentPrompt,
+} from "@personaos/agents";
+
+import { ChatService } from "@personaos/ai";
+import { UserRepository } from "@/repositories/user-repository";
 
 export class IdentityService {
-  private openai = new OpenAIProvider().getClient();
+  private readonly users = new UserRepository();
 
-  async analyze(prompt: string) {
-    const completion = await this.openai.chat.completions.create({
-      model: "gpt-4.1",
+  private readonly chat = new ChatService();
 
-      response_format: {
-        type: "json_object",
-      },
+  private readonly identityAgent = new IdentityAgentService();
 
-      messages: [
-        {
-          role: "system",
-          content: `
-You are PersonaOS.
+  private readonly planner = new QuestionPlannerService();
 
-Analyze the user's future aspirations.
+  private readonly roadmap = new RoadmapAgentService();
 
-Extract
+  private readonly curator = new CuratorAgentService();
 
-futureRole
+  async analyze(
+    userId: string,
+    message: string,
+    previousIdentity: Record<string, any> = {},
+  ) {
+    // Load previously saved identity
+    const user = await this.users.findById(userId);
 
-currentSkills
+    previousIdentity = user?.identity ?? {};
 
-interests
+    // Determine the current onboarding question.
+    // Ignore this on the very first message when the goal
+    // has not been identified yet.
+    let currentQuestion = null;
 
-learningStyle
+    if (previousIdentity.goal) {
+      const existingQuestions = await this.planner.generate(
+        previousIdentity.goal,
+        previousIdentity,
+      );
 
-availableHoursPerDay
-
-targetTimeline
-
-currentLevel
-
-summary
-
-Return ONLY valid JSON.
-`,
-        },
-
-        {
-          role: "user",
-          content: prompt,
-        },
-      ],
-    });
-
-    const content = completion.choices?.[0]?.message?.content;
-
-    if (!content) {
-      throw new Error("OpenAI returned an empty response.");
+      currentQuestion = existingQuestions[0] ?? null;
     }
 
-    const json = JSON.parse(content);
+    // Ask AI to extract new information
+    const aiResponse = await this.chat.complete(
+      identityAgentPrompt,
+      JSON.stringify({
+        previousIdentity,
+        currentQuestion,
+        latestMessage: message,
+      }),
+    );
 
-    return IdentitySchema.parse(json);
+    // Merge previous + newly extracted identity
+    const identity = await this.identityAgent.process(
+      {
+        previousIdentity,
+        userMessage: message,
+      },
+      aiResponse,
+    );
+
+    // Persist identity
+    await this.users.saveIdentity(userId, identity);
+
+    // Generate remaining questions
+    const questions = await this.planner.generate(
+      identity.goal ?? "",
+      identity,
+    );
+
+    console.log("========== IDENTITY ==========");
+    console.dir(identity, { depth: null });
+
+    console.log("========== REMAINING QUESTIONS ==========");
+    console.log(questions.map((q) => q.field));
+    console.log("Count:", questions.length);
+
+    // Generate roadmap once onboarding is complete
+    let roadmap = null;
+
+    let curatedResources = null;
+
+    if (questions.length === 0) {
+      roadmap = await this.roadmap.generate(identity);
+
+      await this.users.saveRoadmap(userId, roadmap);
+
+      curatedResources = await this.curator.curate(roadmap);
+
+      await this.users.saveResources(userId, curatedResources);
+    }
+
+    return {
+      identity,
+
+      completed: questions.length === 0,
+
+      nextQuestion: questions[0] ?? null,
+
+      remainingQuestions: questions.length,
+
+      questions,
+
+      roadmap,
+
+      curatedResources,
+    };
   }
 }

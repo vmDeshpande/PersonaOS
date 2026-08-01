@@ -1,6 +1,14 @@
 import { Router } from "express";
-import { notImplementedController } from "../controllers/not-implemented-controller";
+
+import {
+  login,
+  me,
+  register,
+} from "../controllers/auth-controller";
+import { authMiddleware } from "../../middleware/auth";
 
 export const authRouter = Router();
 
-authRouter.all("/", notImplementedController);
+authRouter.post("/register", register);
+authRouter.get("/me", authMiddleware, me);
+authRouter.post("/login", login);
