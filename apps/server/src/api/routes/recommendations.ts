@@ -1,6 +1,16 @@
 import { Router } from "express";
-import { notImplementedController } from "../controllers/not-implemented-controller";
 
-export const recommendationsRouter = Router();
+import { authMiddleware } from "../../middleware/auth";
 
-recommendationsRouter.all("/", notImplementedController);
+import {
+  generateRecommendations,
+} from "../controllers/recommendation-controller";
+
+export const recommendationsRouter =
+  Router();
+
+recommendationsRouter.post(
+  "/generate",
+  authMiddleware,
+  generateRecommendations,
+);

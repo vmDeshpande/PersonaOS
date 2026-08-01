@@ -8,3 +8,4 @@ export * from "./experience-agent";
 export * from "./notification-agent";
 export * from "./roadmap-agent";
 export * from "./reflection-agent";
+export * from "./recommendation-agent";

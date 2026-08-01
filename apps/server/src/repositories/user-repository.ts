@@ -44,4 +44,40 @@ export class UserRepository {
       },
     );
   }
+
+  async saveExperience(userId: string, experience: any) {
+    return UserModel.findByIdAndUpdate(
+      userId,
+      {
+        experience,
+      },
+      {
+        new: true,
+      },
+    );
+  }
+
+  async getExperience(userId: string) {
+    const user = await UserModel.findById(userId);
+
+    return user?.experience ?? null;
+  }
+
+  async saveRecommendations(userId: string, recommendations: any) {
+    return UserModel.findByIdAndUpdate(
+      userId,
+      {
+        recommendations,
+      },
+      {
+        new: true,
+      },
+    );
+  }
+
+  async getRecommendations(userId: string) {
+    const user = await UserModel.findById(userId);
+
+    return user?.recommendations ?? null;
+  }
 }

@@ -1,3 +1,8 @@
+export interface RoadmapInput {
+  identity: Record<string, any>;
+
+  experience: Record<string, any> | null;
+}
 export interface RoadmapStep {
   id: number;
 

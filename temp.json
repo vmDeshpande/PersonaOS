@@ -1,17 +1,12 @@
 {
-    "summary": "Completed Linear Algebra and understood matrices, but struggling with vectors",
-    "mood": "motivated",
-    "progress": "moderate",
-    "confidence": 70,
-    "strengths": [
-        "Completed Linear Algebra"
-    ],
-    "weakAreas": [
-        "Vectors in Linear Algebra"
-    ],
-    "recommendations": [
-        "Review vector concepts in Linear Algebra",
-        "Practice problems to reinforce understanding"
-    ],
-    "nextFocus": "Calculus Introduction"
+    "todayFocus": "Introduction to Machine Learning",
+    "priority": "high",
+    "estimatedTime": 90,
+    "reason": "To gain a solid understanding of Machine Learning concepts and techniques, which is essential for becoming an AI Engineer",
+    "nextMilestone": "Completing the Machine Learning Fundamentals phase",
+    "motivation": "You are one step closer to making AI products, stay focused and motivated",
+    "recommendedResources": [
+        "Machine Learning Crash Course",
+        "Introduction to Machine Learning with Python"
+    ]
 }

@@ -45,6 +45,14 @@ const UserSchema = new Schema(
 
       default: [],
     },
+    experience: {
+      type: Schema.Types.Mixed,
+      default: null,
+    },
+    recommendations: {
+      type: Schema.Types.Mixed,
+      default: null,
+    },
   },
   {
     timestamps: true,

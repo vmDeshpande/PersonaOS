@@ -3,6 +3,7 @@ import {
   QuestionPlannerService,
   RoadmapAgentService,
   CuratorAgentService,
+  ExperienceAgentService,
   identityAgentPrompt,
 } from "@personaos/agents";
 
@@ -16,6 +17,8 @@ export class IdentityService {
 
   private readonly identityAgent = new IdentityAgentService();
 
+  private readonly experienceAgent = new ExperienceAgentService();
+
   private readonly planner = new QuestionPlannerService();
 
   private readonly roadmap = new RoadmapAgentService();
@@ -27,14 +30,14 @@ export class IdentityService {
     message: string,
     previousIdentity: Record<string, any> = {},
   ) {
-    // Load previously saved identity
+    // Load user
     const user = await this.users.findById(userId);
 
     previousIdentity = user?.identity ?? {};
 
-    // Determine the current onboarding question.
-    // Ignore this on the very first message when the goal
-    // has not been identified yet.
+    const previousExperience = user?.experience ?? null;
+
+    // Determine current onboarding question
     let currentQuestion = null;
 
     if (previousIdentity.goal) {
@@ -46,7 +49,7 @@ export class IdentityService {
       currentQuestion = existingQuestions[0] ?? null;
     }
 
-    // Ask AI to extract new information
+    // Ask Identity Agent
     const aiResponse = await this.chat.complete(
       identityAgentPrompt,
       JSON.stringify({
@@ -56,7 +59,7 @@ export class IdentityService {
       }),
     );
 
-    // Merge previous + newly extracted identity
+    // Merge identity
     const identity = await this.identityAgent.process(
       {
         previousIdentity,
@@ -65,32 +68,49 @@ export class IdentityService {
       aiResponse,
     );
 
-    // Persist identity
+    // Save identity
     await this.users.saveIdentity(userId, identity);
 
-    // Generate remaining questions
+    // Generate remaining onboarding questions
     const questions = await this.planner.generate(
       identity.goal ?? "",
       identity,
     );
 
-    console.log("========== IDENTITY ==========");
-    console.dir(identity, { depth: null });
+    // console.log("========== IDENTITY ==========");
+    // console.dir(identity, { depth: null });
 
-    console.log("========== REMAINING QUESTIONS ==========");
-    console.log(questions.map((q) => q.field));
-    console.log("Count:", questions.length);
+    // console.log("========== REMAINING QUESTIONS ==========");
+    // console.log(questions.map((q) => q.field));
+    // console.log("Count:", questions.length);
 
-    // Generate roadmap once onboarding is complete
     let roadmap = null;
-
     let curatedResources = null;
 
+    // Keep previously saved experience unless onboarding finishes
+    let experience = previousExperience;
+
     if (questions.length === 0) {
-      roadmap = await this.roadmap.generate(identity);
+      // Analyze user's experience
+      experience = await this.experienceAgent.analyze({
+        identity,
+        conversation: [message],
+      });
+
+      await this.users.saveExperience(userId, experience);
+
+      console.log("========== EXPERIENCE ==========");
+      console.dir(experience, { depth: null });
+
+      // Generate roadmap using BOTH identity and experience
+      roadmap = await this.roadmap.generate({
+        identity,
+        experience,
+      });
 
       await this.users.saveRoadmap(userId, roadmap);
 
+      // Curate resources
       curatedResources = await this.curator.curate(roadmap);
 
       await this.users.saveResources(userId, curatedResources);
@@ -98,6 +118,8 @@ export class IdentityService {
 
     return {
       identity,
+
+      experience,
 
       completed: questions.length === 0,
 

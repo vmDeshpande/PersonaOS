@@ -3,15 +3,15 @@ import { parseJSON } from "@personaos/shared";
 
 import { RoadmapSchema } from "./schema";
 import { roadmapAgentPrompt } from "./prompt";
-import { Roadmap } from "./types";
+import { Roadmap, RoadmapInput } from "./types";
 
 export class RoadmapAgentService {
   private readonly chat = new ChatService();
 
-  async generate(identity: unknown): Promise<Roadmap> {
+  async generate(input: RoadmapInput): Promise<Roadmap> {
     const response = await this.chat.complete(
       roadmapAgentPrompt,
-      JSON.stringify(identity),
+      JSON.stringify(input),
     );
 
     // console.log("========== ROADMAP RESPONSE ==========");
