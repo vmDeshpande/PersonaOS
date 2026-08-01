@@ -1,8 +1,17 @@
 {
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YTZlMWY0M2M5ZDdkNTQ1ZDM0OTkwNDAiLCJpYXQiOjE3ODU2MDE4NTksImV4cCI6MTc4ODE5Mzg1OX0.U7MEOorwZXeWRjnBELylPtzB3_wLrCFerG2hoMNOqm8",
-    "user": {
-        "id": "6a6e1f43c9d7d545d3499040",
-        "name": "Vedant",
-        "email": "vedant@test.com"
-    }
+    "summary": "Completed Linear Algebra and understood matrices, but struggling with vectors",
+    "mood": "motivated",
+    "progress": "moderate",
+    "confidence": 70,
+    "strengths": [
+        "Completed Linear Algebra"
+    ],
+    "weakAreas": [
+        "Vectors in Linear Algebra"
+    ],
+    "recommendations": [
+        "Review vector concepts in Linear Algebra",
+        "Practice problems to reinforce understanding"
+    ],
+    "nextFocus": "Calculus Introduction"
 }

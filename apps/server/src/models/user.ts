@@ -32,6 +32,19 @@ const UserSchema = new Schema(
       type: Schema.Types.Mixed,
       default: null,
     },
+    reflections: {
+      type: [
+        {
+          date: Date,
+
+          reflection: String,
+
+          analysis: Schema.Types.Mixed,
+        },
+      ],
+
+      default: [],
+    },
   },
   {
     timestamps: true,

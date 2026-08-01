@@ -1,6 +1,14 @@
 import { Router } from "express";
-import { notImplementedController } from "../controllers/not-implemented-controller";
+
+import { authMiddleware } from "../../middleware/auth";
+
+import { analyzeReflection } from "../controllers/reflection-controller";
 
 export const reflectionsRouter = Router();
 
-reflectionsRouter.all("/", notImplementedController);
+reflectionsRouter.use(authMiddleware);
+
+reflectionsRouter.post(
+  "/analyze",
+  analyzeReflection,
+);
