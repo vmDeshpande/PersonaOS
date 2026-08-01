@@ -49,7 +49,7 @@ export async function me(
   next: NextFunction,
 ) {
   try {
-    const user = await authService.getCurrentUser(req.userId!);
+    const user = await authService.getCurrentUser(req.user!.id);
 
     res.json(user);
   } catch (error) {

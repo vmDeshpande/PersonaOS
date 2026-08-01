@@ -1,7 +1,9 @@
+import { getToken } from "./auth";
+
 const API_URL = "http://localhost:4000/api";
 
 export async function analyzeIdentity(message: string) {
-  const token = localStorage.getItem("personaos_token");
+  const token = getToken();
   console.log("TOKEN:", token);
 
   const res = await fetch(`${API_URL}/identity/analyze`, {
