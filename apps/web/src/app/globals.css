@@ -1,16 +1,25 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: 0 0% 100%;
-  --foreground: 222 47% 11%;
-  --border: 214 32% 91%;
-  --primary: 221 83% 53%;
-  --muted: 210 40% 96%;
+  /* Dark-first theme tokens */
+  --background: 220 13% 6%;
+  --surface: 220 12% 9%;
+  --foreground: 210 16% 96%;
+  --muted: 210 10% 70%;
+  --border: 220 12% 18%;
+  --primary: 187 95% 40%;
 }
 
 body {
-  background: hsl(var(--background));
+  background-color: hsl(var(--background));
   color: hsl(var(--foreground));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* small helpers */
+.ring-cyan {
+  box-shadow: 0 0 0 4px rgba(6,182,212,0.08);
 }
