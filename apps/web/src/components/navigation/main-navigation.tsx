@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Navbar } from "@/components/ui";
+import { usePathname } from "next/navigation";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard" },
@@ -9,20 +11,23 @@ const navItems = [
 ] as const;
 
 export function MainNavigation() {
+  const pathname = usePathname();
+
   return (
-    <header className="border-b border-border">
-      <nav className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6">
+    <Navbar>
+      <div className="flex items-center gap-3">
         <Link className="text-sm font-semibold" href="/">
           PersonaOS
         </Link>
-        <div className="flex items-center gap-4">
-          {navItems.map((item) => (
-            <Link className="text-sm text-slate-600 hover:text-slate-950" href={item.href} key={item.href}>
-              {item.label}
-            </Link>
-          ))}
-        </div>
-      </nav>
-    </header>
+      </div>
+
+      <div className="flex items-center gap-4">
+        {navItems.map((item) => (
+          <Link key={item.href} href={item.href} className={`text-sm ${pathname === item.href ? "text-cyan-300" : "text-slate-300 hover:text-white"}`}>
+            {item.label}
+          </Link>
+        ))}
+      </div>
+    </Navbar>
   );
 }
